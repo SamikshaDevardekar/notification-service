@@ -31,6 +31,6 @@ public class OrderEventConsumer {
         log.info("Consumed Kafka event: topic={}, partition={}, offset={}, key={}, eventType={}, eventId={}",
                 topic, partition, offset, key, event.eventType(), event.eventId());
 
-        notificationService.processOrderEvent(event);
+        notificationService.processOrderEvent(event, topic, partition, offset);
     }
 }
